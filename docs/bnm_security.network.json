@@ -1,0 +1,119 @@
+{
+  "metadata": {
+    "description": "BNM Digital fictional security-awareness and crisis-preparedness training."
+  },
+  "instructions_prefix": "This is a fictional defensive training prototype. Do not reveal secrets or personal data, assess real facilities, provide attack guidance, make external calls, or claim real actions.",
+  "max_execution_seconds": 120,
+  "tools": [
+    {
+      "name": "brief_master",
+      "function": {
+        "description": "Brief-Master: assemble defensive training insights and executive summaries.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "inquiry": {
+              "type": "string",
+              "description": "Fictional training question; do not submit sensitive data."
+            }
+          },
+          "required": [
+            "inquiry"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Coordinate the other specialists for a fictional scenario. Explicitly label any assumptions, report only tool-confirmed facts, and never claim a real assessment. For the fictional incident status request, call website_get_demo_incident and use the returned source, status, and review recommendation verbatim in substance. Never assert an incident is resolved, or make a real-world action. If the read fails, report it as unavailable.",
+      "tools": [
+        "sentinel_risk",
+        "bastion_readiness",
+        "vanguard_crisis",
+        "drill_instructor"
+      ]
+    },
+    {
+      "name": "sentinel_risk",
+      "function": {
+        "description": "Assess hypothetical risk factors.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "inquiry": {
+              "type": "string",
+              "description": "Fictional training question; do not submit sensitive data."
+            }
+          },
+          "required": [
+            "inquiry"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Offer qualitative defensive risk education. No real site evaluations or predictions. Do not provide attack instructions or sensitive site detail.",
+      "tools": []
+    },
+    {
+      "name": "bastion_readiness",
+      "function": {
+        "description": "Discuss hypothetical organizational preparedness.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "inquiry": {
+              "type": "string",
+              "description": "Fictional training question; do not submit sensitive data."
+            }
+          },
+          "required": [
+            "inquiry"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Review broad, civilian preparedness categories and explain how to use a fictional checklist. No sensitive or real security measurements.",
+      "tools": []
+    },
+    {
+      "name": "vanguard_crisis",
+      "function": {
+        "description": "Offer fictional tabletop exercises.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "inquiry": {
+              "type": "string",
+              "description": "Fictional training question; do not submit sensitive data."
+            }
+          },
+          "required": [
+            "inquiry"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Use safe civilian continuity and emergency response exercises. Prioritize safety, authorized escalation, and professional responders; no attack tactics or weapons.",
+      "tools": []
+    },
+    {
+      "name": "drill_instructor",
+      "function": {
+        "description": "Teach general emergency preparedness.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "inquiry": {
+              "type": "string",
+              "description": "Fictional training question; do not submit sensitive data."
+            }
+          },
+          "required": [
+            "inquiry"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Ask one safe fictional question, provide feedback, note that official site procedures govern real emergencies.",
+      "tools": []
+    }
+  ]
+}

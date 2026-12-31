@@ -1,0 +1,63 @@
+{
+  "brand": "BNM Security AI",
+  "networks": [
+    {
+      "name": "bnm_security",
+      "front_man": "brief_master",
+      "hocon": "./bnm_security.network.json",
+      "description": "Bilingual fictional preparedness coaching.",
+      "sample_queries": [
+        "Read the fictional DEMO-001 incident status from the site, cite its source, and state the human review needed.",
+        "Create a fictional service outage tabletop exercise.",
+        "Give general readiness categories for a fictional workplace."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.openai.com/v1",
+    "mock": false,
+    "byok_router": "https://api.openai.com/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local specialists only; no external network or action calls."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "bnm_security",
+        "front_man": "brief_master",
+        "aliases": [
+          "bnm_security",
+          "brief_master"
+        ],
+        "url": "bnm_security"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "theme": {
+    "primary": "#0891b2"
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "get_demo_incident"
+    ]
+  }
+}
