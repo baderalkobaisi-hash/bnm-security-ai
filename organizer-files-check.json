@@ -1,0 +1,9 @@
+{
+  "organizer_checker_commit": "9211d76cf2d532b027127bc1aca3ef78b112964b",
+  "mode": "files-only, loopback HTTP",
+  "outcome": "NOT_RUN",
+  "error": "uv_interface_addresses returned Unknown system error 1 during AddressGuard construction",
+  "no_model_calls": true,
+  "conformance_pass_claimed": false,
+  "independent_local_http_probe": {"paths_tested":9,"http_200":9,"cors":"Explicit test server header; deployed HTTPS not verified"}
+}

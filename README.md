@@ -1,0 +1,35 @@
+# BNM Security AI 🛡️
+> Multi-Agent Defense & Readiness Mesh — OAW MVP 0.2 reference-runtime prototype; conformance not independently established
+
+Built by **BNM Digital** (Bader Mohamed Qatami Mohamed Alkebaisi) for the **Cognizant Open Agentic Web Challenge**.
+
+## Key Features
+- **Instant Bilingual UI (English LTR / Arabic RTL)**
+- **5 training roles:** Sentinel-Risk, Bastion-Readiness, Vanguard-Crisis, Drill-Instructor, Brief-Master
+- **Interactive Executive Command Dashboard**
+- **Risk Assessment Engine** (deterministic fictional-data demo; no Gemini API call)
+- **Facility Readiness Grading (A–F)** with Radar Chart & Gap Analysis
+- **Branching Crisis Simulator (TTX)** with decision latency tracking
+- **Automated Bilingual Executive Reports** (Print / PDF / Markdown)
+- **OAW manifest, network and reference-runtime prototype at `agents.html`**
+
+## Quick Start
+1. Install locked dependencies: `npm ci`
+2. Run your Vite/React dev server: `npm run dev`
+3. Toggle between **English** and **العربية** directly from the top bar.
+4. Build the static demo with `npm run build`.
+5. Open `agents.html` to load the pinned OAW reference runtime. Real inference requires an explicitly configured compatible router/model and authorized credential; no paid API calls have been performed.
+
+## License
+BNM Digital project license to be confirmed by the owner before final submission. Vendored official runtime retains Apache-2.0 license in `public/runtime/LICENSE.txt`.
+
+## Scope and provenance
+This is an educational simulation only. All locations, readiness scores, events, and results are fictional; none represent actual infrastructure. No connection to operational systems, no live security assessment or emergency service. The first Canvas source was preserved privately; facility names and unsupported claims were removed in the public-ready working copy. Official OAW challenge-start specification pinned at commit `e4a8727d5c6807233b8976f28494bbdac7bc1c6e` (MVP 0.2), with the bundled reference runtime copied unchanged from the organizer's Apache-2.0 example. No claim of full conformance without tests and authorized real inference.
+## Demonstration case
+The OAW console presents the synthetic incident DEMO-001 and a read-only `website_get_demo_incident` action that retrieves the same record, source, status and human-review recommendation displayed on the page. The action does not access any security system or trigger an operation. For a real-model test, use the example query shown by the runtime after configuring an authorized router. No paid model test has been performed.
+
+## Current verification
+- `npm test`: 3/3 passed (DOM-based bilingual UI smoke test, network schema check with pinned organizer runtime, fictional read-only action data parity).
+- `npm run build`: successful with nonfatal bundle and module directive warnings.
+- Local HTTP file probe: 9/9 paths returned HTTP 200; explicit permissive CORS header in the test server only, not evidence of HTTPS hosting.
+- Organizer conformance checker from `9211d76cf2d532b027127bc1aca3ef78b112964b` could not start even in file-only mode: system denied network interface enumeration (`uv_interface_addresses`). No checker PASS is claimed. Run the unmodified checker on a compatible environment, then against the public HTTPS site, including its page check and an authorized real-model turn before any eligibility claim.
