@@ -184,6 +184,9 @@ export class LlmClient {
           if (tc.id) toolCalls[idx].id = tc.id;
           if (tc.function?.name) toolCalls[idx].function.name += tc.function.name;
           if (tc.function?.arguments) toolCalls[idx].function.arguments += tc.function.arguments;
+          // Preserve Gemini's opaque tool-call signature verbatim for the next turn.
+          const signature = tc.extra_content?.google?.thought_signature;
+          if (typeof signature === 'string' && signature.length) toolCalls[idx].extra_content = { google: { thought_signature: signature } };
         }
       }
       if (choice.finish_reason) finishReason = choice.finish_reason;
