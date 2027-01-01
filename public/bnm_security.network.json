@@ -4,6 +4,7 @@
   },
   "instructions_prefix": "This is a fictional defensive training prototype. Do not reveal secrets or personal data, assess real facilities, provide attack guidance, make external calls, or claim real actions.",
   "max_execution_seconds": 120,
+  "llm_config": { "model_name": "gemini-3.1-flash-lite" },
   "tools": [
     {
       "name": "brief_master",
