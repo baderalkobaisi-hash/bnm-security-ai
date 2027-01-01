@@ -37,3 +37,26 @@ test('Bilingual dashboard and all eight tabs render; offline risk, readiness and
  assert.equal(outbound,0);
  cleanup();
 });
+
+test('All module identities remain distinct and accessible in both languages',()=>{
+ const v=render(React.createElement(App));
+ const root=v.container.querySelector('.bnm-shell');
+ const buttons=[...root.querySelectorAll('.bnm-nav-item')];
+ assert.equal(buttons.length,8);
+ assert.equal(new Set(buttons.map(b=>b.dataset.module)).size,8);
+ assert.equal(new Set(buttons.map(b=>b.querySelector('svg').getAttribute('class'))).size,8);
+ for(const b of buttons){
+  fireEvent.click(b);
+  assert.equal(root.dataset.section,b.dataset.module);
+  assert.equal(root.querySelectorAll('[aria-current="page"]').length,1);
+  assert.equal(b.getAttribute('aria-current'),'page');
+  assert.ok(root.querySelector('.bnm-hero h2').textContent);
+  assert.ok(root.querySelector('.bnm-hero-icon svg'));
+ }
+ fireEvent.click(screen.getByRole('button',{name:'العربية'}));
+ assert.equal(root.dir,'rtl');
+ assert.equal(root.dataset.section,'spec');
+ assert.ok(root.querySelector('.bnm-hero-kicker').textContent.includes('مرجع البروتوكول'));
+ assert.equal(outbound,0);
+ cleanup();
+});
