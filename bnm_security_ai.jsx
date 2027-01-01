@@ -494,6 +494,30 @@ const INITIAL_LOGS = [
 // ============================================================================
 // MAIN APPLICATION COMPONENT
 // ============================================================================
+// Purpose-built, compact line art: the same symbol is used on the card and module banner.
+function ModuleSymbol({ module, className = '' }) {
+  const art = {
+    dashboard: <><circle cx="24" cy="24" r="16" opacity=".4"/><path d="M9 25a15 15 0 1 1 30-1M24 8v4M39 24h-4M9 24h4M24 40v-4"/><path d="M13 27h7l4-10 4 15 4-5h5" strokeWidth="3"/><circle cx="24" cy="24" r="3" fill="currentColor" stroke="none"/></>,
+    hub: <><path d="M24 8 39 16v16L24 40 9 32V16Z" opacity=".45"/><path d="M24 14v6M29 23l7-5M29 28l7 5M19 28l-7 5M19 23l-7-5"/><circle cx="24" cy="24" r="5" fill="currentColor" fillOpacity=".18"/><circle cx="24" cy="9" r="3.5"/><circle cx="39" cy="17" r="3.5"/><circle cx="39" cy="33" r="3.5"/><circle cx="9" cy="33" r="3.5"/><circle cx="9" cy="17" r="3.5"/></>,
+    risk: <><path d="M24 6 38 12v10c0 10-7 16-14 20C17 38 10 32 10 22V12Z" fill="currentColor" fillOpacity=".09"/><path d="M4 18v-6h6M44 18v-6h-6M4 30v6h6M44 30v6h-6" opacity=".65"/><path d="M24 15v12" strokeWidth="3.6"/><circle cx="24" cy="33" r="2.2" fill="currentColor" stroke="none"/></>,
+    readiness: <><rect x="10" y="11" width="28" height="31" rx="5" fill="currentColor" fillOpacity=".08"/><rect x="18" y="7" width="12" height="8" rx="3"/><path d="m16 24 4 4 9-10M16 34l3 3 5-6" strokeWidth="2.7"/><path d="M27 35h6M29 25h4" opacity=".7"/><circle cx="38" cy="10" r="4" fill="currentColor" fillOpacity=".26"/></>,
+    crisis: <><path d="M10 37h28M14 33h20v-9a10 10 0 0 0-20 0Z" fill="currentColor" fillOpacity=".10"/><path d="M9 33h30v5H9zM24 17v12M19 22v7" strokeWidth="2.5"/><path d="M24 5v5M7 13l5 4M41 13l-5 4M4 25h5M39 25h5" strokeWidth="3" className="bnm-beacon-rays"/><circle cx="24" cy="13" r="1.5" fill="currentColor" stroke="none"/></>,
+    training: <><path d="M5 17 24 8l19 9-19 9Z" fill="currentColor" fillOpacity=".13"/><path d="M12 21v11l12 8 12-8V21M24 26v14M39 19v11"/><path d="m10 39 4-3M38 39l-4-3" opacity=".6"/><circle cx="39" cy="32" r="2" fill="currentColor" stroke="none"/></>,
+    reports: <><path d="M12 6h17l9 9v27H12Z" fill="currentColor" fillOpacity=".1"/><path d="M29 6v10h9M17 20h16M17 25h10"/><path d="M18 37v-5M24 37V29M30 37v-9" strokeWidth="3"/><path d="M17 38h17" opacity=".6"/></>,
+    spec: <><rect x="7" y="8" width="34" height="32" rx="6" fill="currentColor" fillOpacity=".06"/><path d="M7 16h34" opacity=".65"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="17" cy="12" r="1.4" fill="currentColor" stroke="none"/><path d="m18 22-6 6 6 6M30 22l6 6-6 6M27 19l-6 18" strokeWidth="2.8"/><path d="M4 22H1M44 22h3M4 32H1M44 32h3" opacity=".5"/></>
+  };
+  return <svg className={`bnm-symbol bnm-symbol-${module} ${className}`} viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{art[module]}</svg>;
+}
+
+function BrandMark() {
+  return <div className="bnm-brand-mark bnm-brand-pulse" aria-hidden="true"><span className="bnm-brand-halo"/><svg viewBox="0 0 56 56" fill="none" className="bnm-brand-svg">
+    <path d="M28 4 49 14v15c0 11-8 19-21 23C15 48 7 40 7 29V14Z" fill="white" fillOpacity=".09" stroke="#c8f5ff" strokeWidth="1.5"/>
+    <path d="M28 11 42 18v10c0 9-6 15-14 18-8-3-14-9-14-18V18Z" stroke="white" strokeWidth="2.6" strokeLinejoin="round"/>
+    <path className="bnm-logo-signal" d="M13 29h8l4-8 5 14 4-6h9" stroke="#9ef2ff" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"/>
+    <circle className="bnm-logo-core" cx="28" cy="7" r="2.4" fill="#d7fbff"/>
+  </svg></div>;
+}
+
 export default function App() {
   const [lang, setLang] = useState('en');
   const [activeTab, setActiveTab] = useState('dashboard');
@@ -776,27 +800,29 @@ ${readinessStats.gaps.length === 0 ? '- None. All controls optimal.' : readiness
   const currentDrill = TRAINING_DRILLS[drillIdx];
 
   const navItems = [
-    { id: 'dashboard', icon: Activity, label: t.nav.dashboard },
-    { id: 'hub', icon: Network, label: t.nav.hub },
-    { id: 'risk', icon: ShieldAlert, label: t.nav.risk },
-    { id: 'readiness', icon: CheckCircle2, label: t.nav.readiness },
-    { id: 'crisis', icon: Siren, label: t.nav.crisis },
-    { id: 'training', icon: GraduationCap, label: t.nav.training },
-    { id: 'reports', icon: FileText, label: t.nav.reports },
-    { id: 'spec', icon: Code, label: t.nav.spec }
+    { id: 'dashboard', ordinal: '01', eyebrow: 'Operations overview', eyebrowAr: 'نظرة العمليات', icon: Activity, label: t.nav.dashboard },
+    { id: 'hub', ordinal: '02', eyebrow: 'Intelligence workspace', eyebrowAr: 'مساحة الذكاء التعاوني', icon: Network, label: t.nav.hub },
+    { id: 'risk', ordinal: '03', eyebrow: 'Exposure review', eyebrowAr: 'مراجعة التعرض', icon: ShieldAlert, label: t.nav.risk },
+    { id: 'readiness', ordinal: '04', eyebrow: 'Readiness controls', eyebrowAr: 'ضوابط الجاهزية', icon: CheckCircle2, label: t.nav.readiness },
+    { id: 'crisis', ordinal: '05', eyebrow: 'Exercise studio', eyebrowAr: 'استوديو التمارين', icon: Siren, label: t.nav.crisis },
+    { id: 'training', ordinal: '06', eyebrow: 'Learning lab', eyebrowAr: 'مختبر التعلم', icon: GraduationCap, label: t.nav.training },
+    { id: 'reports', ordinal: '07', eyebrow: 'Briefing desk', eyebrowAr: 'مكتب التقارير', icon: FileText, label: t.nav.reports },
+    { id: 'spec', ordinal: '08', eyebrow: 'Protocol reference', eyebrowAr: 'مرجع البروتوكول', icon: Code, label: t.nav.spec }
   ];
+
+  const activeModule = navItems.find(item => item.id === activeTab);
+
 
   return (
     <div
+      data-section={activeTab}
       dir={isRtl ? 'rtl' : 'ltr'}
-      className="min-h-screen bg-[#070B14] text-slate-100 flex flex-col font-sans selection:bg-cyan-500/30 selection:text-cyan-200"
+      className="bnm-shell min-h-screen bg-[#070B14] text-slate-100 flex flex-col font-sans selection:bg-cyan-500/30 selection:text-cyan-200"
     >
       {/* TOP BAR */}
-      <header className="sticky top-0 z-40 h-16 bg-[#070B14]/90 backdrop-blur-md border-b border-[#1E293B] px-4 lg:px-6 flex items-center justify-between">
+      <header className="bnm-header sticky top-0 z-40 h-16 bg-[#070B14]/90 backdrop-blur-md border-b border-[#1E293B] px-4 lg:px-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-cyan-500/20">
-            <Shield className="w-5 h-5 text-slate-950 stroke-[2.5]" />
-          </div>
+          <BrandMark />
           <div>
             <div className="flex items-center gap-2">
               <h1 className="font-bold text-base lg:text-lg tracking-tight text-white">{t.brand}</h1>
@@ -824,34 +850,36 @@ ${readinessStats.gaps.length === 0 ? '- None. All controls optimal.' : readiness
         </div>
       </header>
 
-      <div className="px-4 py-2 bg-amber-900/30 text-amber-200 text-sm flex flex-wrap gap-3 items-center">
+      <div className="bnm-simulation-banner px-4 py-2 bg-amber-900/30 text-amber-200 text-sm flex flex-wrap gap-3 items-center">
         <span>{isRtl ? 'عرض تدريبي فقط: جميع المواقع والأرقام والنتائج افتراضية ولا تمثل تقييماً حقيقياً.' : 'TRAINING DEMO: All facilities, scores and events are fictional. Not a live security assessment.'}</span>
         <a className="underline text-cyan-300" href="./agents.html">{isRtl ? 'فتح محرك OAW' : 'Open OAW reference-runtime prototype'}</a>
       </div>
       {/* MAIN LAYOUT */}
-      <div className="flex-1 flex flex-col lg:flex-row">
+      <div className="bnm-layout flex-1 flex flex-col">
         {/* SIDEBAR */}
-        <aside className="w-full lg:w-64 bg-[#0A0F1C] border-b lg:border-b-0 lg:border-e border-[#1E293B] p-3 lg:p-4 flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-x-visible shrink-0">
+        <aside aria-label={isRtl ? "أقسام المشروع" : "Project modules"} className="bnm-sidebar w-full lg:w-64 bg-[#0A0F1C] border-b lg:border-b-0 lg:border-e border-[#1E293B] p-3 lg:p-4 flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-x-visible shrink-0">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = activeTab === item.id;
             return (
               <button
                 key={item.id}
+                data-module={item.id}
+                aria-current={active ? "page" : undefined}
                 onClick={() => setActiveTab(item.id)}
-                className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs lg:text-sm font-medium transition-all whitespace-nowrap cursor-pointer ${
+                className={`bnm-nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs lg:text-sm font-medium transition-all whitespace-nowrap cursor-pointer ${
                   active
                     ? 'bg-gradient-to-r from-cyan-500/20 to-emerald-500/10 border border-cyan-500/40 text-cyan-300 shadow-sm'
                     : 'text-slate-400 hover:text-slate-200 hover:bg-[#0F172A] border border-transparent'
                 }`}
               >
-                <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-cyan-400' : 'text-slate-500'}`} />
-                <span>{item.label}</span>
+                <span className="bnm-nav-icon" aria-hidden="true"><ModuleSymbol module={item.id} className="bnm-card-symbol" /></span>
+                <span className="bnm-nav-label">{item.label}</span><span className="bnm-nav-ordinal" aria-hidden="true">{item.ordinal}</span>
               </button>
             );
           })}
 
-          <div className="hidden lg:block mt-auto pt-4 border-t border-[#1E293B]">
+          <div className="bnm-sidebar-credit hidden lg:block mt-auto pt-4 border-t border-[#1E293B]">
             <div className="p-3 rounded-xl bg-[#0F172A] border border-[#1E293B]">
               <p className="text-[11px] font-semibold text-cyan-400 mb-1">BNM Digital</p>
               <p className="text-[10px] text-slate-400 leading-relaxed">{t.ownerRole}</p>
@@ -860,12 +888,13 @@ ${readinessStats.gaps.length === 0 ? '- None. All controls optimal.' : readiness
         </aside>
 
         {/* CONTENT AREA */}
-        <main className="flex-1 p-4 lg:p-6 overflow-y-auto max-w-7xl mx-auto w-full">
+        <main className="bnm-content flex-1 p-4 lg:p-6 overflow-y-auto max-w-7xl mx-auto w-full min-w-0">
           {/* ===================== 1. EXECUTIVE DASHBOARD ===================== */}
           {activeTab === 'dashboard' && (
             <div className="space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
+              <div className="bnm-hero flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="bnm-heading-copy">
+                  <div className="bnm-hero-kicker"><span className="bnm-hero-icon" aria-hidden="true"><ModuleSymbol module={activeTab}/></span><span>{isRtl ? activeModule.eyebrowAr : activeModule.eyebrow}</span></div><div className="bnm-module-art" aria-hidden="true"><ModuleSymbol module={activeTab}/></div>
                   <h2 className="text-xl lg:text-2xl font-bold text-white">{t.dashboard.title}</h2>
                   <p className="text-xs lg:text-sm text-slate-400 mt-1">{t.dashboard.subtitle}</p>
                 </div>
@@ -910,7 +939,7 @@ ${readinessStats.gaps.length === 0 ? '- None. All controls optimal.' : readiness
                     <Network className="w-4 h-4 text-cyan-400" />
                   </div>
                   <div className="flex items-baseline gap-2">
-                    <span className="text-3xl font-bold text-white">5 / 5</span>
+                    <span className="text-3xl font-bold text-white whitespace-nowrap shrink-0">5 / 5</span>
                     <span className="text-xs text-cyan-400 font-semibold">OAW MVP 0.2 candidate</span>
                   </div>
                 </div>
@@ -944,11 +973,11 @@ ${readinessStats.gaps.length === 0 ? '- None. All controls optimal.' : readiness
                             <stop offset="95%" stopColor="#F59E0B" stopOpacity={0} />
                           </linearGradient>
                         </defs>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#cbd5e1" />
                         <XAxis dataKey={isRtl ? 'dayAr' : 'day'} stroke="#64748B" fontSize={12} />
                         <YAxis stroke="#64748B" fontSize={12} />
                         <Tooltip
-                          contentStyle={{ backgroundColor: '#0F172A', borderColor: '#1E293B', borderRadius: '12px', color: '#fff' }}
+                          contentStyle={{ backgroundColor: '#ffffff', borderColor: '#cbd5e1', borderRadius: '12px', color: '#172033' }}
                         />
                         <Area type="monotone" dataKey="readiness" stroke="#10B981" strokeWidth={2} fillOpacity={1} fill="url(#readinessGrad)" />
                         <Area type="monotone" dataKey="risk" stroke="#F59E0B" strokeWidth={2} fillOpacity={1} fill="url(#riskGrad)" />
@@ -999,8 +1028,9 @@ ${readinessStats.gaps.length === 0 ? '- None. All controls optimal.' : readiness
           {/* ===================== 2. AGENTIC HUB & MESH ===================== */}
           {activeTab === 'hub' && (
             <div className="space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
+              <div className="bnm-hero flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="bnm-heading-copy">
+                  <div className="bnm-hero-kicker"><span className="bnm-hero-icon" aria-hidden="true"><ModuleSymbol module={activeTab}/></span><span>{isRtl ? activeModule.eyebrowAr : activeModule.eyebrow}</span></div><div className="bnm-module-art" aria-hidden="true"><ModuleSymbol module={activeTab}/></div>
                   <h2 className="text-xl lg:text-2xl font-bold text-white">{t.hub.title}</h2>
                   <p className="text-xs lg:text-sm text-slate-400 mt-1">{t.hub.subtitle}</p>
                 </div>
@@ -1076,8 +1106,9 @@ ${readinessStats.gaps.length === 0 ? '- None. All controls optimal.' : readiness
           {/* ===================== 3. RISK ASSESSMENT ENGINE ===================== */}
           {activeTab === 'risk' && (
             <div className="space-y-6">
-              <div>
-                <h2 className="text-xl lg:text-2xl font-bold text-white">{t.risk.title}</h2>
+              <div className="bnm-hero bnm-heading-copy">
+                <div className="bnm-hero-kicker"><span className="bnm-hero-icon" aria-hidden="true"><ModuleSymbol module={activeTab}/></span><span>{isRtl ? activeModule.eyebrowAr : activeModule.eyebrow}</span></div><div className="bnm-module-art" aria-hidden="true"><ModuleSymbol module={activeTab}/></div>
+                  <h2 className="text-xl lg:text-2xl font-bold text-white">{t.risk.title}</h2>
                 <p className="text-xs lg:text-sm text-slate-400 mt-1">{t.risk.subtitle}</p>
               </div>
 
@@ -1204,8 +1235,9 @@ ${readinessStats.gaps.length === 0 ? '- None. All controls optimal.' : readiness
           {/* ===================== 4. FACILITY READINESS ===================== */}
           {activeTab === 'readiness' && (
             <div className="space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
+              <div className="bnm-hero flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="bnm-heading-copy">
+                  <div className="bnm-hero-kicker"><span className="bnm-hero-icon" aria-hidden="true"><ModuleSymbol module={activeTab}/></span><span>{isRtl ? activeModule.eyebrowAr : activeModule.eyebrow}</span></div><div className="bnm-module-art" aria-hidden="true"><ModuleSymbol module={activeTab}/></div>
                   <h2 className="text-xl lg:text-2xl font-bold text-white">{t.readiness.title}</h2>
                   <p className="text-xs lg:text-sm text-slate-400 mt-1">{t.readiness.subtitle}</p>
                 </div>
@@ -1256,7 +1288,7 @@ ${readinessStats.gaps.length === 0 ? '- None. All controls optimal.' : readiness
                     <div className="h-64 w-full">
                       <ResponsiveContainer width="100%" height="100%">
                         <RadarChart data={readinessStats.radarData}>
-                          <PolarGrid stroke="#1E293B" />
+                          <PolarGrid stroke="#cbd5e1" />
                           <PolarAngleAxis dataKey="subject" stroke="#94A3B8" fontSize={10} />
                           <PolarRadiusAxis domain={[0, 100]} stroke="#475569" fontSize={9} />
                           <Radar name="Readiness" dataKey="score" stroke="#06B6D4" fill="#06B6D4" fillOpacity={0.35} />
@@ -1290,8 +1322,9 @@ ${readinessStats.gaps.length === 0 ? '- None. All controls optimal.' : readiness
           {/* ===================== 5. CRISIS SIMULATOR (TTX) ===================== */}
           {activeTab === 'crisis' && (
             <div className="space-y-6">
-              <div>
-                <h2 className="text-xl lg:text-2xl font-bold text-white">{t.crisis.title}</h2>
+              <div className="bnm-hero bnm-heading-copy">
+                <div className="bnm-hero-kicker"><span className="bnm-hero-icon" aria-hidden="true"><ModuleSymbol module={activeTab}/></span><span>{isRtl ? activeModule.eyebrowAr : activeModule.eyebrow}</span></div><div className="bnm-module-art" aria-hidden="true"><ModuleSymbol module={activeTab}/></div>
+                  <h2 className="text-xl lg:text-2xl font-bold text-white">{t.crisis.title}</h2>
                 <p className="text-xs lg:text-sm text-slate-400 mt-1">{t.crisis.subtitle}</p>
               </div>
 
@@ -1383,8 +1416,9 @@ ${readinessStats.gaps.length === 0 ? '- None. All controls optimal.' : readiness
           {/* ===================== 6. PREPAREDNESS TRAINING ===================== */}
           {activeTab === 'training' && (
             <div className="space-y-6">
-              <div>
-                <h2 className="text-xl lg:text-2xl font-bold text-white">{t.training.title}</h2>
+              <div className="bnm-hero bnm-heading-copy">
+                <div className="bnm-hero-kicker"><span className="bnm-hero-icon" aria-hidden="true"><ModuleSymbol module={activeTab}/></span><span>{isRtl ? activeModule.eyebrowAr : activeModule.eyebrow}</span></div><div className="bnm-module-art" aria-hidden="true"><ModuleSymbol module={activeTab}/></div>
+                  <h2 className="text-xl lg:text-2xl font-bold text-white">{t.training.title}</h2>
                 <p className="text-xs lg:text-sm text-slate-400 mt-1">{t.training.subtitle}</p>
               </div>
 
@@ -1466,8 +1500,9 @@ ${readinessStats.gaps.length === 0 ? '- None. All controls optimal.' : readiness
           {/* ===================== 7. EXECUTIVE REPORTS ===================== */}
           {activeTab === 'reports' && (
             <div className="space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
+              <div className="bnm-hero flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="bnm-heading-copy">
+                  <div className="bnm-hero-kicker"><span className="bnm-hero-icon" aria-hidden="true"><ModuleSymbol module={activeTab}/></span><span>{isRtl ? activeModule.eyebrowAr : activeModule.eyebrow}</span></div><div className="bnm-module-art" aria-hidden="true"><ModuleSymbol module={activeTab}/></div>
                   <h2 className="text-xl lg:text-2xl font-bold text-white">{t.reports.title}</h2>
                   <p className="text-xs lg:text-sm text-slate-400 mt-1">{t.reports.subtitle}</p>
                 </div>
@@ -1543,8 +1578,9 @@ ${readinessStats.gaps.length === 0 ? '- None. All controls optimal.' : readiness
           {/* ===================== 8. OPEN AGENTIC SPEC ===================== */}
           {activeTab === 'spec' && (
             <div className="space-y-6">
-              <div>
-                <h2 className="text-xl lg:text-2xl font-bold text-white">{t.spec.title}</h2>
+              <div className="bnm-hero bnm-heading-copy">
+                <div className="bnm-hero-kicker"><span className="bnm-hero-icon" aria-hidden="true"><ModuleSymbol module={activeTab}/></span><span>{isRtl ? activeModule.eyebrowAr : activeModule.eyebrow}</span></div><div className="bnm-module-art" aria-hidden="true"><ModuleSymbol module={activeTab}/></div>
+                  <h2 className="text-xl lg:text-2xl font-bold text-white">{t.spec.title}</h2>
                 <p className="text-xs lg:text-sm text-slate-400 mt-1">{t.spec.subtitle}</p>
               </div>
 
@@ -1588,7 +1624,7 @@ ${readinessStats.gaps.length === 0 ? '- None. All controls optimal.' : readiness
       </div>
 
       {/* PERSISTENT BRAND FOOTER */}
-      <footer className="bg-[#0A0F1C] border-t border-[#1E293B] py-3 px-4 text-center text-[11px] text-slate-400">
+      <footer className="bnm-footer bg-[#0A0F1C] border-t border-[#1E293B] py-3 px-4 text-center text-[11px] text-slate-400">
         {t.ownerCredit}
       </footer>
     </div>
